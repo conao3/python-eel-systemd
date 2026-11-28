@@ -8,6 +8,10 @@ eelsystemd provides a modern web-based interface for monitoring systemd services
 
 ## Features
 
+<img src="images/light.png" width="836" alt="Systemd unit table in the light theme">
+
+Light theme, shown with fake systemd units.
+
 - View systemd unit status in a sortable table
 - Dark and light theme support
 - Clean, accessible interface built with React Spectrum
@@ -50,6 +54,10 @@ poetry run eelsystemd
 ```
 
 The GUI will open in a new window displaying your system's service status.
+
+<img src="images/dark.png" width="836" alt="Systemd unit table in the dark theme">
+
+Default dark theme, shown with fake systemd units.
 
 ## Project Structure
 
