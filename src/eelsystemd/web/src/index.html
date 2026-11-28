@@ -5,7 +5,7 @@
     <title>eelsystemd</title>
     <script type="text/javascript" src="http://localhost:8088/eel.js"></script>
     <script>
-        eel.expose(echo);
+        eel.expose(echo, "echo");
         function echo(text) {
             console.log(text);
         }

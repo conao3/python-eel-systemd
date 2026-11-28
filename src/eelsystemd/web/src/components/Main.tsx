@@ -1,4 +1,4 @@
-import { Cell, Column, Row, TableBody, TableHeader, TableView, useAsyncList, View } from "@adobe/react-spectrum";
+import { Cell, Column, Flex, Row, TableBody, TableHeader, TableView, useAsyncList } from "@adobe/react-spectrum";
 import { eel } from "../eel";
 
 export function Main() {
@@ -16,15 +16,14 @@ export function Main() {
             const res = await eel.py_systemctl()()
             console.log(res)
             return {
-                items: res.slice(10),
+                items: res,
             }
         }
     })
     return <>
-        <h1>Hello world!</h1>
-        <View backgroundColor="celery-600" height="size-600" />
-        <View backgroundColor="celery-500" height="size-600" />
-        <View backgroundColor="celery-400" height="size-600" />
+        <Flex alignItems="center" minHeight="size-800">
+            <h1>eelsystemd</h1>
+        </Flex>
         <TableView>
             <TableHeader columns={columns}>
                 {column => (
