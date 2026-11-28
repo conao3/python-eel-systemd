@@ -1,4 +1,12 @@
-# eelsystemd
+<p align="center"><img src="docs/assets/banner.png" alt="eelsystemd: A desktop app that shows the status of systemd services on Linux" width="880"></p>
+
+<p align="center"><strong>A desktop app that shows the status of systemd services on Linux</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/python-eel-systemd/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-eel-systemd?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#features">Features</a> | <a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>eelsystemd</h1>
 
 A desktop GUI application for viewing systemd service status, built with Python Eel and React.
 
