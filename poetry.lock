@@ -2,14 +2,14 @@
 
 [[package]]
 name = "bottle"
-version = "0.13.4"
+version = "0.13.5"
 description = "Fast and simple WSGI-framework for small web-applications."
 optional = false
 python-versions = "*"
 groups = ["main"]
 files = [
-    {file = "bottle-0.13.4-py2.py3-none-any.whl", hash = "sha256:045684fbd2764eac9cdeb824861d1551d113e8b683d8d26e296898d3dd99a12e"},
-    {file = "bottle-0.13.4.tar.gz", hash = "sha256:787e78327e12b227938de02248333d788cfe45987edca735f8f88e03472c3f47"},
+    {file = "bottle-0.13.5-py2.py3-none-any.whl", hash = "sha256:34b4b21ca35a387d7870a5d05550620eb4eedc19210b8746040f809358f7ffa8"},
+    {file = "bottle-0.13.5.tar.gz", hash = "sha256:1c19bde4f7a8ec51d797cc01686c2f410d7d9cba694b000a1e99d1facf9d548f"},
 ]
 
 [[package]]
@@ -377,14 +377,14 @@ type = ["pytest-mypy (>=1.0.1) ; platform_python_implementation != \"PyPy\""]
 
 [[package]]
 name = "jc"
-version = "1.26.2"
+version = "1.26.3"
 description = "Converts the output of popular command-line tools and file-types to JSON."
 optional = false
 python-versions = ">=3.6"
 groups = ["main"]
 files = [
-    {file = "jc-1.26.2-py3-none-any.whl", hash = "sha256:3250b83b55435e3f272238b2d1063eacda1458df6c90daccff459800171bfc40"},
-    {file = "jc-1.26.2.tar.gz", hash = "sha256:6e57c302ce55d5862c1f7be1c2ba2baa630bea1ba690f6bb82a8c7e734b70fc1"},
+    {file = "jc-1.26.3-py3-none-any.whl", hash = "sha256:0ac2a6a7130dd40635bd328756169803f269941dfc96b241113ba91553626908"},
+    {file = "jc-1.26.3.tar.gz", hash = "sha256:19fcfa9c3d7ad4261bf9dd4accb4a1038c82902efe2463723fd2a3f163ce1ae9"},
 ]
 
 [package.dependencies]
