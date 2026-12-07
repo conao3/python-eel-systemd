@@ -12,21 +12,21 @@
   resolved "https://registry.yarnpkg.com/@adobe/react-spectrum-workflow/-/react-spectrum-workflow-2.3.5.tgz#3f5adc5fe2bae25416805b7d92c1ff5bd1e061f0"
   integrity sha512-b53VIPwPWKb/T5gzE3qs+QlGP5gVrw/LnWV3xMksDU+CRl3rzOKUwxIGiZO8ICyYh1WiyqY4myGlPU/nAynBUg==
 
-"@adobe/react-spectrum@^3.47.7":
-  version "3.47.7"
-  resolved "https://registry.yarnpkg.com/@adobe/react-spectrum/-/react-spectrum-3.47.7.tgz#a0565616702324c5c54fb6e8ee49fa2559ea2a73"
-  integrity sha512-INOX8DJ4npYlgdfBEROB9CcQsbKW0Ux4k54U4jw60ecSEmOAvepRYC80vFdXN+cd2UH3z5obam2efIj1nwGNEg==
+"@adobe/react-spectrum@^3.47.8":
+  version "3.47.8"
+  resolved "https://registry.yarnpkg.com/@adobe/react-spectrum/-/react-spectrum-3.47.8.tgz#eed721273dc216138be184cdff04521775c15cf6"
+  integrity sha512-nNdG1fbZhwx7hGqGpFEocHOtlKi+1Od6+nFwztFB4+qcqsmzqdH41alRRLzyxQeFA71RgQzFAQ+4BnMlFo53QQ==
   dependencies:
     "@internationalized/date" "^3.12.4"
-    "@react-types/shared" "^3.37.0"
+    "@react-types/shared" "^3.37.1"
     "@spectrum-icons/ui" "^3.7.2"
     "@spectrum-icons/workflow" "^4.3.2"
     "@swc/helpers" "^0.5.0"
     client-only "^0.0.1"
     clsx "^2.0.0"
-    react-aria "3.53.1"
-    react-aria-components "1.22.1"
-    react-stately "3.51.0"
+    react-aria "3.54.0"
+    react-aria-components "1.23.0"
+    react-stately "3.52.0"
     react-transition-group "^4.4.5"
     use-sync-external-store "^1.6.0"
 
@@ -42,10 +42,10 @@
   dependencies:
     "@swc/helpers" "^0.5.0"
 
-"@internationalized/number@^3.6.9":
-  version "3.6.9"
-  resolved "https://registry.yarnpkg.com/@internationalized/number/-/number-3.6.9.tgz#dc237daa302bd44248bb03e73abf5ef7549f4902"
-  integrity sha512-GgWy2caO/+hV9sT/oCTWGHvbjmJMPT9kkXzoKRLnkEq7adghhR7UprhvY9sXrKfrp3NcDfhF6QQHXR1KfQbB8g==
+"@internationalized/number@^3.6.10":
+  version "3.6.10"
+  resolved "https://registry.yarnpkg.com/@internationalized/number/-/number-3.6.10.tgz#f21d14cc335ae0bbfd8e2d13e80f5940cf727051"
+  integrity sha512-3O/Lxb+GVotSWoHnDdAAMk1EZGvONa7hAKr+YCCMsSjpfbCg0Z7Yx1QrQueTCfJR+unaIBQ+yJqrN53WNPwyfA==
   dependencies:
     "@swc/helpers" "^0.5.0"
 
@@ -876,10 +876,10 @@
     "@parcel/utils" "2.16.4"
     nullthrows "^1.1.1"
 
-"@react-types/shared@^3.37.0":
-  version "3.37.0"
-  resolved "https://registry.yarnpkg.com/@react-types/shared/-/shared-3.37.0.tgz#bbbd3cddc2ba2764a6a915659a1ab0e628779ae9"
-  integrity sha512-VNlZuifu4tHdxWPfHvoMfKsHA9kVTCGkduv5vKVTdinm8wHFJNhyVB5RzIMiRFj0q3RKoCbP68u2zaoBSiFueg==
+"@react-types/shared@^3.37.1":
+  version "3.37.1"
+  resolved "https://registry.yarnpkg.com/@react-types/shared/-/shared-3.37.1.tgz#0a73b4783cbacae3e8da8fdaf4899ce98b8bdde7"
+  integrity sha512-DLNmpRSXx9+D9c76yvwSiGKvQhFSpC+jKpDW1Eb6MSB9iyNKYVYMFPhjV4vRV6s84hHxjx/CMhSVeg0Z8ql7NA==
 
 "@spectrum-icons/ui@^3.7.2":
   version "3.7.2"
@@ -1393,33 +1393,33 @@ prop-types@^15.6.2:
     object-assign "^4.1.1"
     react-is "^16.13.1"
 
-react-aria-components@1.22.1:
-  version "1.22.1"
-  resolved "https://registry.yarnpkg.com/react-aria-components/-/react-aria-components-1.22.1.tgz#abc446c527e1804673ac84d43a6909828d1e1724"
-  integrity sha512-UTHaYHOaM71bOCjGPF50DcLywlrwAodE63IP64LB4kO+OizatQEL8TesVEOM8+TkBeSgHoflJ45388IlJfa7aw==
+react-aria-components@1.23.0:
+  version "1.23.0"
+  resolved "https://registry.yarnpkg.com/react-aria-components/-/react-aria-components-1.23.0.tgz#9394deeac9f5a0a2bbe9dafa043c0321aac5acca"
+  integrity sha512-l/GI0pZalvQd2c6CwiTHU0JeTg+3LWAOUmj76cU+AsuX0su1ACts9N8JDhMNoK9Jigo5ShK2pradxNwoTnTWVg==
   dependencies:
     "@internationalized/date" "^3.12.4"
     "@internationalized/string" "^3.2.10"
-    "@react-types/shared" "^3.37.0"
+    "@react-types/shared" "^3.37.1"
     "@swc/helpers" "^0.5.0"
     client-only "^0.0.1"
-    react-aria "3.53.1"
-    react-stately "3.51.0"
+    react-aria "3.54.0"
+    react-stately "3.52.0"
     use-sync-external-store "^1.6.0"
 
-react-aria@3.53.1:
-  version "3.53.1"
-  resolved "https://registry.yarnpkg.com/react-aria/-/react-aria-3.53.1.tgz#8c78b8e1a2c680d404c1aabe75f31c98d2444b10"
-  integrity sha512-dikisyOjJd3D2fFrIDWmVWzqiLz5B86GzZv1zxs7xI4dVc0JIz/1Wa52I20gYvVL2WXeFXlygYsle/QcOMhtcg==
+react-aria@3.54.0:
+  version "3.54.0"
+  resolved "https://registry.yarnpkg.com/react-aria/-/react-aria-3.54.0.tgz#906bf2ee2a17692961b8281a64c3430cbfb1392d"
+  integrity sha512-i87UGNJbmto2Zz2ZNxWqnU1ajuR33K4FixxaYGl/BbkluBlllj0xRhz4S6F0+N5846NTbONquF0OytIaBeGQJA==
   dependencies:
     "@internationalized/date" "^3.12.4"
-    "@internationalized/number" "^3.6.9"
+    "@internationalized/number" "^3.6.10"
     "@internationalized/string" "^3.2.10"
-    "@react-types/shared" "^3.37.0"
+    "@react-types/shared" "^3.37.1"
     "@swc/helpers" "^0.5.0"
     aria-hidden "^1.2.3"
     clsx "^2.0.0"
-    react-stately "3.51.0"
+    react-stately "3.52.0"
     use-sync-external-store "^1.6.0"
 
 react-dom@^19.3.1:
@@ -1439,15 +1439,15 @@ react-refresh@^0.16.0:
   resolved "https://registry.yarnpkg.com/react-refresh/-/react-refresh-0.16.0.tgz#e7d45625f05c9709466d09348a25d22f79b2ad23"
   integrity sha512-FPvF2XxTSikpJxcr+bHut2H4gJ17+18Uy20D5/F+SKzFap62R3cM5wH6b8WN3LyGSYeQilLEcJcR1fjBSI2S1A==
 
-react-stately@3.51.0:
-  version "3.51.0"
-  resolved "https://registry.yarnpkg.com/react-stately/-/react-stately-3.51.0.tgz#115925ddfdd4838baedc7d1123ffcb5f937230fc"
-  integrity sha512-YJcmkAXu2XOQP97hO/qz/cC3qv9kni3oVhwBlxWr358BHePJUpY15XwL3YSRMKxYt4EkslPqAz11JRirMfANGw==
+react-stately@3.52.0:
+  version "3.52.0"
+  resolved "https://registry.yarnpkg.com/react-stately/-/react-stately-3.52.0.tgz#dda19d4bf645f962ff63f69c3dadc685aae582ef"
+  integrity sha512-Qubi31XB+08TlfpHY3H9U7SSGTOcCixvXcm2FsMhJzZdYgJDkVoEAOGPrVqgp+PX3Ohk2h3WWaTySX7HyhjW5Q==
   dependencies:
     "@internationalized/date" "^3.12.4"
-    "@internationalized/number" "^3.6.9"
+    "@internationalized/number" "^3.6.10"
     "@internationalized/string" "^3.2.10"
-    "@react-types/shared" "^3.37.0"
+    "@react-types/shared" "^3.37.1"
     "@swc/helpers" "^0.5.0"
     use-sync-external-store "^1.6.0"
 
