@@ -1,7 +1,7 @@
 {
   "name": "eelsystemd",
   "version": "1.0.0",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "dependencies": {
     "@adobe/react-spectrum": "^3.47.8",
     "@spectrum-icons/workflow": "^4.3.2",
