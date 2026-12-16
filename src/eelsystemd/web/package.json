@@ -2,6 +2,12 @@
   "name": "eelsystemd",
   "version": "1.0.0",
   "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "parcel build src/index.html",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
   "dependencies": {
     "@adobe/react-spectrum": "^3.47.8",
     "@spectrum-icons/workflow": "^4.3.2",

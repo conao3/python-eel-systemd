@@ -8,6 +8,8 @@
         "jsx": "react-jsx",
         "experimentalDecorators": true,
         "jsxImportSource": "react",
-        "strict": true
+        "strict": true,
+        "allowImportingTsExtensions": true,
+        "noEmit": true
     }
 }

@@ -20,48 +20,43 @@ eelsystemd provides a modern web-based interface for monitoring systemd services
 
 Light theme, shown with fake systemd units.
 
-- View systemd unit status in a sortable table
-- Dark and light theme support
-- Clean, accessible interface built with React Spectrum
-- Real-time service information parsing via jc
+- View and sort the loaded units that systemd normally lists, including non-service units such as sockets and timers.
+- Search the snapshot by unit name, state, or description.
+- Refresh on demand. If a refresh fails, the last successful snapshot stays visible.
+- Switch between dark and light themes.
 
 ## Requirements
 
-- Python 3.11 or higher
-- Node.js and Yarn
-- Linux with systemd
+- Python 3.11 or higher and Poetry 2.x
+- Node.js and Yarn for building the frontend
+- Linux with systemd and an Eel-supported browser
 
 ## Installation
 
-### Backend Setup
+From the repository root:
 
 ```bash
-# Install Python dependencies using Poetry
 poetry install
-```
-
-### Frontend Setup
-
-```bash
-# Navigate to the web directory
 cd src/eelsystemd/web
-
-# Install Node dependencies
-yarn install
-
-# Build the frontend
-yarn parcel build src/index.html
+yarn install --frozen-lockfile
+yarn build
 ```
+
+Build the frontend before running the app or building a wheel. A wheel built with
+the frontend in place includes the static assets.
 
 ## Usage
 
-Run the application:
+From the repository root, run:
 
 ```bash
 poetry run eelsystemd
 ```
 
-The GUI will open in a new window displaying your system's service status.
+The GUI opens a local window on port 8088 and reads a snapshot from the system
+manager. Click a column header to sort it, enter a search to narrow the table, or
+click **Refresh** to read a new snapshot. Search and sort stay in place on
+refresh. The app does not start, stop or modify units.
 
 <img src="images/dark.png" width="836" alt="Systemd unit table in the dark theme">
 
@@ -88,7 +83,7 @@ eelsystemd/
 **Backend:**
 - Python 3.11+
 - Eel for Python/JavaScript bridge
-- jc for parsing systemctl output
+- Read-only systemctl queries with a bounded wait
 
 **Frontend:**
 - React 19
@@ -96,6 +91,22 @@ eelsystemd/
 - Adobe React Spectrum
 - Parcel bundler
 
+## Development checks
+
+From the repository root, using installed dependencies:
+
+```bash
+poetry check --lock
+poetry run python -m unittest discover -s tests
+cd src/eelsystemd/web
+yarn typecheck
+yarn test
+yarn build
+```
+
+Frontend tests use Node.js 22.18 or newer. The tests use fixture data and do not
+query a live systemd manager.
+
 ## License
 
-MIT
+[Apache-2.0](LICENSE)

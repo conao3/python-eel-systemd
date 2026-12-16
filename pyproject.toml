@@ -1,19 +1,18 @@
-[tool.poetry]
+[project]
 name = "eelsystemd"
 version = "0.1.0"
-description = ""
-authors = ["yamashita-optarc <yamashita@optarc.net>"]
+description = "A desktop viewer for systemd unit status"
+authors = [{ name = "yamashita-optarc", email = "yamashita@optarc.net" }]
+license = "Apache-2.0"
+requires-python = ">=3.11,<4.0"
+dependencies = ["Eel>=0.18.2,<0.19.0"]
 
-[tool.poetry.scripts]
+[project.scripts]
 eelsystemd = "eelsystemd.main:run"
 
-[tool.poetry.dependencies]
-python = "^3.11"
-Eel = "^0.18.2"
-jc = "^1.26.1"
-
-[tool.poetry.dev-dependencies]
+[tool.poetry]
+include = [{ path = "src/eelsystemd/web/dist", format = ["sdist", "wheel"] }]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=2.2.0"]
 build-backend = "poetry.core.masonry.api"

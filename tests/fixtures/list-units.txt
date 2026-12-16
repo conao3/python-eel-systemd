@@ -1,0 +1,4 @@
+  alpha.service              loaded active running   Alpha background  service
+  faulty.service             loaded failed failed    監視サービス
+  minified\x2dunit.socket    loaded active listening
+  transient.timer            loaded active waiting   Next scheduled check

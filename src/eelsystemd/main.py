@@ -1,24 +1,83 @@
-import json
+import os
 import subprocess
-from typing import Any
+from pathlib import Path
+from typing import TypedDict
+
 import eel
-import jc
+
+SYSTEMCTL_TIMEOUT = 5
+
+
+class Unit(TypedDict):
+    unit: str
+    load: str
+    active: str
+    sub: str
+    description: str
 
 
 @eel.expose
-def hello(msg: str):
+def hello(msg: str) -> None:
     print(f"Hello from Python.  {msg=}")
 
 
+def parse_units(output: str) -> list[Unit]:
+    """Parse the headerless, unadorned list-units table."""
+    units: list[Unit] = []
+    for line in output.splitlines():
+        fields = line.split(maxsplit=4)
+        if not fields:
+            continue
+        if len(fields) < 4:
+            raise RuntimeError("systemctl returned an unrecognized unit listing.")
+        unit, load, active, sub, *description = fields
+        units.append(
+            {
+                "unit": unit,
+                "load": load,
+                "active": active,
+                "sub": sub,
+                "description": description[0] if description else "",
+            }
+        )
+    return units
+
+
 @eel.expose
-def py_systemctl() -> list[dict[str, Any]]:
-    print('py_systemctl')
-    proc = subprocess.run(['systemctl'], check=True, capture_output=True, text=True)
-    return jc.parse('systemctl', proc.stdout)
+def py_systemctl() -> list[Unit]:
+    try:
+        proc = subprocess.run(
+            [
+                "systemctl",
+                "--no-pager",
+                "--no-legend",
+                "--plain",
+                "--full",
+                "list-units",
+            ],
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "LC_ALL": "C"},
+            timeout=SYSTEMCTL_TIMEOUT,
+        )
+    except FileNotFoundError as exc:
+        raise RuntimeError("systemctl was not found. Is systemd installed?") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("systemctl took too long to respond.") from exc
+    except (subprocess.CalledProcessError, OSError) as exc:
+        raise RuntimeError(
+            "Could not read units from the systemd system manager."
+        ) from exc
+    return parse_units(proc.stdout)
 
-def run():
-    print('hello')
 
-    eel.init('src/eelsystemd/web/dist')
-    eel.echo('hello')
-    eel.start('index.html', size=(1500, 931), port=8088)
+def run() -> None:
+    web_root = Path(__file__).resolve().parent / "web" / "dist"
+    if not (web_root / "index.html").is_file():
+        raise SystemExit(
+            "Frontend build not found. Run 'yarn build' in src/eelsystemd/web first."
+        )
+    eel.init(str(web_root))
+    eel.start("index.html", size=(1500, 931), port=8088)
