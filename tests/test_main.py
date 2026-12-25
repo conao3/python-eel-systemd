@@ -37,6 +37,15 @@ class ParseTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "unrecognized unit listing"):
             main.parse_units("service malformed\n")
 
+    def test_only_a_newline_ends_a_row(self):
+        for separator in "\r\x0b\x0c\x1c\x1d\x1e\x85\u2028\u2029":
+            with self.subTest(separator=separator):
+                description = f"Alpha {separator}b c d e f"
+                rows = main.parse_units(
+                    f"alpha.service loaded active running {description}\n"
+                )
+                self.assertEqual([row["description"] for row in rows], [description])
+
 
 class SystemctlTests(unittest.TestCase):
     def test_real_subprocess_uses_a_fixed_read_only_command(self):
@@ -56,6 +65,33 @@ class SystemctlTests(unittest.TestCase):
             self.assertEqual(
                 rows, main.parse_units(FIXTURE.read_text(encoding="utf-8"))
             )
+
+    def test_inherited_color_setting_does_not_reach_systemctl(self):
+        with tempfile.TemporaryDirectory() as directory:
+            command = Path(directory) / "systemctl"
+            command.write_text(
+                "#!/bin/sh\n"
+                'test "$SYSTEMD_COLORS" = 0 || exit 9\n'
+                'printf "a.service loaded active running A\\n"\n',
+                encoding="utf-8",
+            )
+            command.chmod(0o700)
+            with patch.dict(os.environ, {"PATH": directory, "SYSTEMD_COLORS": "1"}):
+                rows = main.py_systemctl()
+        self.assertEqual(rows[0]["unit"], "a.service")
+
+    def test_subprocess_output_keeps_carriage_returns_and_replaces_invalid_utf8(self):
+        with tempfile.TemporaryDirectory() as directory:
+            command = Path(directory) / "systemctl"
+            command.write_text(
+                "#!/bin/sh\n"
+                'printf "a.service loaded active running A\\rb c d e \\377\\n"\n',
+                encoding="utf-8",
+            )
+            command.chmod(0o700)
+            with patch.dict(os.environ, {"PATH": directory}):
+                rows = main.py_systemctl()
+        self.assertEqual([row["description"] for row in rows], ["A\rb c d e \ufffd"])
 
     def test_missing_systemctl_is_reported(self):
         with (

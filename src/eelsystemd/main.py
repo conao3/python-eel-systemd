@@ -24,7 +24,8 @@ def hello(msg: str) -> None:
 def parse_units(output: str) -> list[Unit]:
     """Parse the headerless, unadorned list-units table."""
     units: list[Unit] = []
-    for line in output.splitlines():
+    # str.splitlines() also breaks on characters that a description can contain.
+    for line in output.split("\n"):
         fields = line.split(maxsplit=4)
         if not fields:
             continue
@@ -57,9 +58,7 @@ def py_systemctl() -> list[Unit]:
             ],
             check=True,
             capture_output=True,
-            encoding="utf-8",
-            errors="replace",
-            env={**os.environ, "LC_ALL": "C"},
+            env={**os.environ, "LC_ALL": "C", "SYSTEMD_COLORS": "0"},
             timeout=SYSTEMCTL_TIMEOUT,
         )
     except FileNotFoundError as exc:
@@ -70,7 +69,8 @@ def py_systemctl() -> list[Unit]:
         raise RuntimeError(
             "Could not read units from the systemd system manager."
         ) from exc
-    return parse_units(proc.stdout)
+    # Decode here because subprocess text mode turns carriage returns into newlines.
+    return parse_units(proc.stdout.decode("utf-8", errors="replace"))
 
 
 def run() -> None:
