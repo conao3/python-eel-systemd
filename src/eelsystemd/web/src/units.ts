@@ -36,9 +36,11 @@ export function visibleUnits(
     sort?: { column: UnitColumn; direction: "ascending" | "descending" },
 ): Unit[] {
     const needle = query.trim().toLowerCase();
-    const matching = units.filter((row) =>
-        columns.some(({ uid }) => row[uid].toLowerCase().includes(needle)),
-    );
+    const matching = needle === ""
+        ? units.filter(() => true)
+        : units.filter((row) =>
+            columns.some(({ uid }) => row[uid].toLowerCase().includes(needle)),
+        );
     if (sort) {
         const order = sort.direction === "descending" ? -1 : 1;
         matching.sort((a, b) =>
