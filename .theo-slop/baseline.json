@@ -1,0 +1,67 @@
+{
+  "base": "ea62b1c198a1df694376bb94e17d087b8a2201b4",
+  "environment": "Codex Cloud Linux, Python 3.12.14 with poetry.lock versions via pip, Node v24.22.3",
+  "metric": "wall milliseconds per fresh process including startup, alternating backend then frontend, no live manager",
+  "backend": {
+    "command": "PYTHONPATH=src python -m unittest discover -s tests",
+    "cwd": ".",
+    "ms": [
+      413.529,
+      395.457,
+      420.553,
+      387.746,
+      362.757,
+      428.885,
+      365.673,
+      456.693,
+      682.191,
+      591.705
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tests_per_run": 12,
+    "median_ms": 417.041,
+    "failures": 0
+  },
+  "frontend": {
+    "command": "node --test tests/*.test.mjs",
+    "cwd": "src/eelsystemd/web",
+    "ms": [
+      384.453,
+      309.067,
+      336.001,
+      231.522,
+      290.176,
+      306.725,
+      280.503,
+      450.327,
+      314.02,
+      367.447
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tests_per_run": 5,
+    "median_ms": 311.5435,
+    "failures": 0
+  }
+}

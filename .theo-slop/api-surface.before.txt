@@ -1,0 +1,24 @@
+Base ea62b1c198a1df694376bb94e17d087b8a2201b4
+Console script eelsystemd -> eelsystemd.main:run
+Python eelsystemd.main
+  SYSTEMCTL_TIMEOUT = 5 (seconds)
+  Unit(TypedDict): unit, load, active, sub, description (all required str)
+  hello(msg: str) -> None [Eel exposed]
+  parse_units(output: str) -> list[Unit] [RuntimeError on malformed rows]
+  py_systemctl() -> list[Unit] [Eel exposed, RuntimeError on query or parse failure]
+  run() -> None [index.html, port 8088, size 1500 x 931, SystemExit on missing build]
+Frontend module exports relative to src/eelsystemd/web/src
+  units.ts
+    columns: readonly pairs of name and uid (Unit/unit, Load/load, Active/active, Sub/sub, Description/description)
+    type UnitColumn = "unit" | "load" | "active" | "sub" | "description"
+    type Unit = Record<UnitColumn, string>
+    isUnitColumn(key: unknown): key is UnitColumn
+    parseSnapshot(value: unknown): Unit[]
+    visibleUnits(units: Unit[], query: string, sort?: { column: UnitColumn; direction: "ascending" | "descending" }): Unit[]
+  eel.ts
+    loadUnits(): Promise<Unit[]> via window.eel.py_systemctl()() with 10000 ms timeout
+    describeError(error: unknown): string
+  App.tsx App(): JSX.Element
+  components/Main.tsx Main(): JSX.Element
+  style.d.ts declares module "*.css"
+Web scripts: build, typecheck, test

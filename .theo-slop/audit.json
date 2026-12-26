@@ -1,0 +1,32 @@
+{
+  "base": "ea62b1c198a1df694376bb94e17d087b8a2201b4",
+  "stage": 1,
+  "disposition": "Audit only. Independent verification required before removal.",
+  "findings": [
+    {
+      "category": "possible legacy API",
+      "location": "src/eelsystemd/main.py:19-21",
+      "evidence": "hello prints its argument. No repository caller references it. Eel exposes it to JavaScript, so external use remains possible.",
+      "verify": "Check bridge compatibility requirements before considering removal."
+    },
+    {
+      "category": "duplicated logic",
+      "location": "tests/test_main.py:51-93",
+      "evidence": "Three tests create an executable systemctl in a temporary directory, set mode 0700 and override PATH.",
+      "verify": "Only the setup is shared. Preserve separate checks for command and locale, forced colors, and byte decoding."
+    },
+    {
+      "category": "duplicated type",
+      "location": "src/eelsystemd/web/src/components/Main.tsx:8 and src/eelsystemd/web/src/units.ts:36",
+      "evidence": "UnitSort and the visibleUnits sort argument define the same column and direction contract.",
+      "verify": "Check that both callers can use a single exported type with yarn typecheck."
+    }
+  ],
+  "no_findings": [
+    "tests that cannot fail",
+    "redundant wrappers",
+    "comments repeating code",
+    "fixed sleeps",
+    "confirmed runtime bugs"
+  ]
+}
